@@ -1,0 +1,28 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode. Se comprueba el módulo de entrada y se usan raycasts de interfaz y eventos de puntero de Unity para pulsar los botones. Un XRDirectInteractor temporal mueve los mecanismos y se coloca el extintor durante la prueba. El CharacterController atraviesa las dos zonas de salida y el botón repite usando SceneManager.",
+    "pending": "Recorrido manual con teclado y ratón, atajo Enter, visor físico y grabación de la demostración.",
+    "checks": [
+        "La pantalla inicial espera al usuario y el módulo de ratón está activo.",
+        "La práctica no registra salidas mientras espera el inicio.",
+        "El botón Empezar práctica reanuda el juego con objetivos pendientes.",
+        "Un objeto físico que ocupa la zona no registra la evacuación del jugador.",
+        "Cruzar la salida A antes de hacer las tareas registra un cierre con objetivos pendientes.",
+        "El resumen anticipado muestra la salida, las tareas pendientes y Repetir práctica.",
+        "La pantalla inicial espera al usuario y el módulo de ratón está activo.",
+        "La práctica no registra salidas mientras espera el inicio.",
+        "Repetir desde el resumen recarga la escena y restablece el foco, la carga, el gabinete y la alarma.",
+        "La selección del pulsador XR enciende la alarma de audio espacial y actualiza el panel.",
+        "La puerta se abre sobre su bisagra antes de habilitar el extintor.",
+        "La palanca activa el gabinete y el panel registra el avance.",
+        "La descarga controla el foco y el panel indica que hay que ir a la salida.",
+        "Se ilumina la marca de suelo de la salida A.",
+        "Se ilumina la marca de suelo de la salida B.",
+        "Cruzar la salida B después de las tareas completa la práctica, detiene la alarma y muestra el resultado.",
+        "El resultado completo conserva las acciones realizadas y ofrece repetir.",
+        "La pantalla inicial espera al usuario y el módulo de ratón está activo.",
+        "La práctica no registra salidas mientras espera el inicio."
+    ]
+}
