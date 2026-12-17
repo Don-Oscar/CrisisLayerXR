@@ -18,6 +18,18 @@ El primer commit importa el trabajo local acumulado. Las escenas de avance y los
 
 Para revisar la evidencia posterior, usar el historial de Git y los informes de cada cambio. La versión de escritorio simula las entradas de un visor y sus mandos.
 
+## Estado del desarrollo · Avance 15
+
+| Etapa | Estado | Evidencia |
+| --- | --- | --- |
+| 1 a 12 · Prototipo XR | Implementado y ensayado en Unity | [Recorrido](Docs/Avance_12_PruebaRecorrido.json) y [audio](Docs/Avance_12_PruebaOrientacion.json) |
+| 13 · Rediseño de la oficina | Primera versión completada | [Interior](Docs/Avance_13_PruebaInterior.json) |
+| 14 · Incendio y humo | Secuencia breve implementada y comprobada | [Prueba](Docs/Avance_14_PruebaIncendio.json) |
+| 15 · Tazas de cerámica | Agarre, impactos, sonido espacial, pulsos y rotura implementados. Pendiente la prueba manual | [Guía y capturas](Docs/Avance_15_Taza.md) y [prueba](Docs/Avance_15_PruebaTaza.json) |
+| Siguiente · Gabinete y extintor | Rediseño pendiente | Conservar el mecanismo y la descarga actuales |
+
+Después del rediseño quedan la respuesta de voz, el historial de intentos, las pruebas de confort, la medición de rendimiento y el material final para la exposición. La sensación de vibración requiere validación con mandos físicos.
+
 ## Avance 14 · Incendio breve en la papelera
 
 La única escena de trabajo y compilación es [Oficina_XR_Interior](Assets/Scenes/Oficina_XR_Interior.unity). Las [11 escenas anteriores](Docs/Historial/Escenas/) conservan sus metadatos fuera de Assets. Para reproducir el estado anterior completo, consulta el commit 7b813a7. El historial incluye también la escena de ejemplo de la plantilla.
@@ -37,7 +49,7 @@ Pulsa Play y luego «Empezar práctica». Mira la papelera de la zona de impresi
 En Hierarchy, expande Oficina y selecciona una pieza. Con el cursor sobre Scene pulsa F para encuadrarla. Edita fuera de Play y guarda la escena. Los grupos y sus hijos son objetos de la escena.
 
 - **05_Mobiliario → Puesto_01 → Silla**. Mueve la silla entera o selecciona Asiento, Respaldo, los brazos o Base con ruedas. También hay puestos 02, 03 y 04.
-- **05_Mobiliario → Puesto_01 → Accesorios**. Taza, Lámpara y Cajonera tienen sus propias piezas. Son elementos de ambientación editables. Aún no se pueden agarrar con los mandos.
+- **05_Mobiliario → Puesto_01 → Accesorios**. Taza, Lámpara y Cajonera tienen sus propias piezas. La taza se puede agarrar y romper desde el avance 15. La lámpara y la cajonera siguen siendo decorativas.
 - **07_Incidente_Practica**. Mueve este grupo para trasladar juntos la papelera, el foco, el audio y el cartel. Para cambiar tiempos, selecciona «Foco - Apuntar aqui» y ajusta Smoke Only Seconds y Growth Seconds en Localized Fire. El humo, las llamas y la luz aparecen como hijos.
 - **12_Interior → Impresión**. Fotocopiadora, repisa, tabique y papeles del piso.
 
@@ -53,4 +65,4 @@ En el recorrido desde la estación, la papelera está a la izquierda de la fotoc
 
 Las imágenes proceden de cámaras temporales de revisión, con la práctica en marcha. La prueba automatizada incluye una salida anticipada por A y otra por B después de controlar el foco. Se colocan el interactor, el extintor y el jugador para comprobar las acciones. Quedan pendientes el trayecto manual completo por la nueva oficina, el visor físico y las mediciones de rendimiento.
 
-En esta versión la taza y los papeles son decorativos. El fuego se inicia activo y se reduce al aplicar la descarga. El crecimiento por fases queda para el siguiente avance.
+En el avance 13 la taza era decorativa y el fuego se iniciaba activo. Los avances 14 y 15 añadieron la progresión del incendio y la interacción con las tazas.
