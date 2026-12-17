@@ -1,0 +1,16 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Colisiones reales en Play Mode con cuatro objetos de la escena. Un XRDirectInteractor temporal sostiene el extintor y se aplica una velocidad vertical inicial controlada, con seguimiento de pose suspendido solo durante los impactos. Un canal de prueba registra los impulsos. Para el ensayo de descarga se restablece el seguimiento y se invoca la activación de XRI.",
+    "pending": "Prueba manual de controles del simulador, percepción del sonido y vibración con mandos físicos.",
+    "checks": [
+        "Cuatro objetos con materiales físicos y clips de impacto asignados y distintos.",
+        "Madera: 1,50 m/s, sonido, destello y pulso de 85 ms con amplitud 0,23.",
+        "Metal: 1,50 m/s, sonido, destello y pulso de 50 ms con amplitud 0,41.",
+        "Plástico: 1,50 m/s, sonido, destello y pulso de 65 ms con amplitud 0,18.",
+        "Goma: 1,50 m/s, sonido, destello y pulso de 120 ms con amplitud 0,13.",
+        "La descarga y el sonido continuo siguen funcionando y reducen el foco.",
+        "Soltar el extintor corta el sonido y la descarga."
+    ]
+}

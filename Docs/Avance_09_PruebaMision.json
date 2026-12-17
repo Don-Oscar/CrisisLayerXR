@@ -1,0 +1,21 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode con selección manual mediante XRDirectInteractor temporal y movimientos reales de bisagra y resorte. Se coloca el extintor en posición de prueba para activar y descargar contra el foco. El CharacterController real se mueve desde el interior de la oficina a través de cada salida, donde se usan triggers de Unity.",
+    "pending": "Recorrido humano con teclado y ratón, revisión en visor físico y comodidad del usuario.",
+    "checks": [
+        "La práctica empieza con alarma apagada, gabinete pendiente y salida sin registrar.",
+        "Un objeto físico que ocupa la zona no registra la evacuación del jugador.",
+        "Cruzar la salida A antes de hacer las tareas registra un cierre con objetivos pendientes.",
+        "El registro de salida anticipada queda fijado.",
+        "Recargar la escena restablece la misión para otro intento.",
+        "La selección del pulsador XR enciende la alarma de audio espacial y actualiza el panel.",
+        "La puerta se abre sobre su bisagra antes de habilitar el extintor.",
+        "La palanca activa el gabinete y el panel registra el avance.",
+        "La descarga controla el foco y el panel indica que hay que ir a la salida.",
+        "Se ilumina la marca de suelo de la salida A.",
+        "Se ilumina la marca de suelo de la salida B.",
+        "Cruzar la salida B después de las tareas completa la práctica, detiene la alarma y muestra el resultado."
+    ]
+}

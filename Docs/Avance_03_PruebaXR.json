@@ -1,0 +1,7 @@
+{
+    "passed": true,
+    "detail": "PASS: altura inicial, soporte del extintor, T/Y, locomoción W, agarre G, seguimiento y liberación con entrada sintética.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode real con eventos de teclado sintéticos en Input System. Extintor reposicionado solo durante la prueba para aislar el apuntado. No se guardaron poses de prueba.",
+    "pending": "Prueba humana de navegación y apuntado desde la estación, colisiones de locomoción contra paredes, uso en visor y descarga."
+}

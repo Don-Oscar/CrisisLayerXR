@@ -1,0 +1,21 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode con colisiones reales de Unity. Madera: se aplican velocidades iniciales controladas al Rigidbody seleccionado, con seguimiento de posición desactivado temporalmente. Metal: se mueve el XRDirectInteractor con seguimiento por velocidad activo. El canal de prueba de XRI captura las llamadas hápticas. Los eventos de activación y desactivación se invocan desde la prueba.",
+    "pending": "Control humano con el simulador, escucha en condiciones normales y vibración de mandos físicos.",
+    "checks": [
+        "Madera y metal tienen materiales físicos distintos.",
+        "Las dos superficies tienen clips de impacto distintos.",
+        "Audio 3D de descarga en reposo.",
+        "XRI sostiene el Rigidbody dinámico y emite el pulso de agarre por el mando seleccionado.",
+        "Impacto suave en madera reproduce sonido y destello (0,72 m/s, volumen 0,19).",
+        "El impacto de madera solicita un pulso háptico.",
+        "Golpe rápido en la misma madera aumenta el volumen (2,70 m/s, volumen 0,79).",
+        "El metal registra su propio contacto, reproduce audio y solicita un pulso más corto.",
+        "La bandeja sólida detiene al extintor sostenido.",
+        "Caer contra el suelo produce impacto sin vibrar un mando que ya soltó el extintor.",
+        "La descarga sincroniza audio, partículas y pulsos, consume carga y reduce el foco.",
+        "Al desactivar la descarga cesan el sonido y las partículas."
+    ]
+}

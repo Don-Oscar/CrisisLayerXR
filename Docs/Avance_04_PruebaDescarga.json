@@ -1,0 +1,7 @@
+{
+    "passed": true,
+    "detail": "PASS: carga inicial 18 s, reposo sin consumo, agarre sin descarga, gatillo con partículas y consumo, parada al soltar clic, parada al soltar agarre, recogida posterior y agotamiento a cero.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode real, selección manual mediante XRI y eventos activated/deactivated de XR Grab Interactable. No se verificó clic físico ni teclado para este bloque. El extintor se acercó al mando y se desactivó su gravedad solo para la prueba. Se agotó la capacidad real configurada de 18 segundos. Sin guardar poses de prueba.",
+    "pending": "Prueba humana de apuntado y apariencia. No hay fuego ni supresión en este bloque."
+}

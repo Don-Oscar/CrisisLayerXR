@@ -1,0 +1,24 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "scene": "Assets/Scenes/Oficina_XR_Fuego_Avance.unity",
+    "method": "Play Mode real con un XRDirectInteractor temporal de prueba, selección manual XRI, eventos activated/deactivated y raycasts físicos. No se activó un mando del simulador: el primer intento no encontró uno activo en batch. Solo durante la prueba se desactivaron gravedad y seguimiento de pose del extintor, se reposicionó para controlar dirección/distancia y se creó un obstáculo temporal. Capturas desde una cámara de revisión temporal. No se guardaron estas modificaciones.",
+    "pending": "Prueba humana de agarre, apuntado y clic en Game; comodidad, rendimiento y funcionamiento en visor físico no verificados.",
+    "checks": [
+        "Foco inicia activo y completo.",
+        "Carga inicia en 18 s sin descarga.",
+        "Sostener y apuntar sin activar no reduce foco ni carga.",
+        "Descargar en otra dirección consume carga sin reducir el foco.",
+        "Fuera del alcance no se reduce el foco.",
+        "Una pared bloquea la descarga: no se extingue a través del obstáculo.",
+        "Un volumen trigger ajeno al fuego no bloquea el impacto válido.",
+        "Desactivar detiene partículas, consumo y supresión.",
+        "El impacto reduce gradualmente el foco y su luz.",
+        "Soltar el extintor detiene supresión y consumo.",
+        "Se puede recoger nuevamente.",
+        "Al llegar a cero se apagan llamas y luz y aparece FOCO CONTROLADO.",
+        "El foco permanece controlado y no se recarga automáticamente.",
+        "Agotar la carga detiene la descarga sin valores negativos."
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Unity Play Mode en el Editor. Se usa un puntero de prueba para el menú, un interactor XR temporal para el pulsador y la puerta física, y la entrada de misión para registrar una salida. Se observan estados de reproducción, luz y volumen del oyente. La escena se recarga con Repetir.",
+    "pending": "Percepción de volumen y procedencia del sonido en auriculares, legibilidad de la señal en un recorrido manual y comprobación en visor.",
+    "checks": [
+        "El motivo se reproduce una vez en el menú pausado con los sonidos de práctica en reposo.",
+        "El menú aplica el volumen guardado y muestra su porcentaje.",
+        "El puntero cambia el volumen general y actualiza la etiqueta y la preferencia.",
+        "Empezar detiene el motivo y el crepitar existente obedece al volumen general.",
+        "La alarma activa el primer pulso espacial en el gabinete y su luz en el mismo intervalo.",
+        "La baliza deja un intervalo de silencio y vuelve a encender la luz con el siguiente pulso.",
+        "Al abrir la puerta, la baliza queda apagada aun con la palanca pendiente.",
+        "Repetir restablece el gabinete y conserva el volumen elegido.",
+        "La alarma sigue operativa al abrir primero la puerta sin accionar la palanca.",
+        "Si la puerta ya se abrió, activar la alarma no inicia la baliza.",
+        "El control permite silenciar la práctica.",
+        "La señal luminosa sigue guiando al gabinete con el volumen general en cero.",
+        "Salir durante un pulso corta el audio y la luz al mostrar el resultado."
+    ]
+}

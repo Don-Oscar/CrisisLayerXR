@@ -1,0 +1,20 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode con el reloj acelerado en dos etapas. Se invoca la supresión del foco de forma controlada, se desplaza el XR Origin para verificar el límite de neblina y se comprueba el reinicio real con el botón. Las imágenes se obtienen con una cámara temporal de revisión.",
+    "pending": "Percepción del audio y visibilidad durante un recorrido manual. Validación en visor físico.",
+    "checks": [
+        "La sala permanece clara y el crepitar espera a que se inicie la práctica.",
+        "El foco enciende su audio espacial y genera partículas de humo al empezar.",
+        "La neblina se acumula hasta un máximo y se respeta el límite de partículas.",
+        "Fuera de la oficina desaparece la neblina de cámara sin borrar la acumulación dentro.",
+        "Al reducir la intensidad del foco baja el volumen y la emisión.",
+        "Apagar el foco detiene el crepitar y la emisión, con humo residual que sigue disipándose.",
+        "La sala recupera la visibilidad y queda sin partículas, neblina ni sonido del foco.",
+        "El resumen aparece sin audio residual.",
+        "Repetir carga una sala limpia y un foco listo para otro intento.",
+        "El segundo intento vuelve a reproducir el ambiente.",
+        "Salir temprano también corta el crepitar y limpia los efectos al mostrar el resumen."
+    ]
+}

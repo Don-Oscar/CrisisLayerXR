@@ -1,0 +1,25 @@
+{
+    "passed": true,
+    "detail": "Play Mode completado.",
+    "unity": "6000.4.12f1",
+    "method": "Play Mode con restricciones físicas de Unity. Se comprueba el filtro de selección de XRI y se mueve el punto de agarre de un XRDirectInteractor temporal. Tras recoger el extintor se ajusta su pose y se invoca la activación para el ensayo de descarga.",
+    "pending": "Recorrido manual con teclado y ratón y validación en visor con mandos físicos.",
+    "checks": [
+        "La palanca permanece en la posición prevista del panel ((0.05, 1.13, -6.43)).",
+        "La escena guarda una bisagra con límites y un Configurable Joint con resorte.",
+        "La luz arranca apagada y el flujo habitual de XRI bloquea el extintor.",
+        "XRI permite seleccionar Palanca_con_resorte.",
+        "Una palanca accionada con el gabinete cerrado no habilita el extintor.",
+        "El resorte regresa la palanca cerca del reposo al soltarla.",
+        "XRI permite seleccionar Puerta_con_bisagra.",
+        "La puerta giró 100,0° alrededor de su eje sin salir del anclaje.",
+        "Abrir la puerta por sí solo mantiene la luz apagada y el extintor bloqueado.",
+        "XRI permite seleccionar Palanca_con_resorte.",
+        "Mover la palanca por debajo del umbral no enciende la luz.",
+        "Con la puerta abierta, la palanca llegó a 41,0° y encendió la luz.",
+        "Con la mano libre y el circuito listo, XRI permite seleccionar el extintor.",
+        "El extintor puede recogerse y la confirmación queda encendida al soltar la palanca.",
+        "El extintor sigue descargando y reduce el foco tras resolver la secuencia.",
+        "La descarga se detiene al soltar el extintor."
+    ]
+}
