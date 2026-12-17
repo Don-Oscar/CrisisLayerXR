@@ -10,6 +10,7 @@ namespace CrisisLayerXR
         [SerializeField] Transform viewer;
         [SerializeField] BoxCollider room;
         [SerializeField] ParticleSystem smoke;
+        [SerializeField] ParticleSystem ceilingSmoke;
         [SerializeField] AudioSource fireAudio;
         [SerializeField, Min(1f)] float fillSeconds = 40f;
         [SerializeField, Min(1f)] float clearSeconds = 11f;
@@ -42,19 +43,21 @@ namespace CrisisLayerXR
         void OnDisable()
         {
             mission.Finished -= EndExercise;
-            fireAudio.Stop();
-            if (smoke != null) smoke.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
-            RestoreFog();
+            ResetAtmosphere();
         }
 
-        void EndExercise(PracticeMission completed)
+        void EndExercise(PracticeMission completed) => ResetAtmosphere();
+
+        void ResetAtmosphere()
         {
-            fireAudio.Stop();
-            smoke.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            SmokeLevel = 0f;
+            if (fireAudio) fireAudio.Stop();
+            if (smoke) smoke.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (ceilingSmoke) ceilingSmoke.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             RestoreFog();
         }
 
-        void Update()
+        void LateUpdate()
         {
             float dt = Time.deltaTime;
             if (!mission.IsInteractionAllowed || mission.IsFinished || dt <= 0f) return;
@@ -64,17 +67,25 @@ namespace CrisisLayerXR
             {
                 if (fireAudio.isPlaying) fireAudio.Stop();
                 if (smoke.isEmitting) smoke.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+                if (ceilingSmoke && ceilingSmoke.isEmitting) ceilingSmoke.Stop(false, ParticleSystemStopBehavior.StopEmitting);
                 SmokeLevel = Mathf.MoveTowards(SmokeLevel, 0f, dt / clearSeconds);
             }
             else
             {
-                fireAudio.volume = baseVolume * Mathf.Sqrt(strength);
-                if (!fireAudio.isPlaying) fireAudio.Play();
+                fireAudio.volume = baseVolume * Mathf.Sqrt(fire.FlameLevel);
+                if (fire.FlameLevel > 0f && !fireAudio.isPlaying) fireAudio.Play();
 
                 var emission = smoke.emission;
-                emission.rateOverTime = maxSmokeEmission * strength;
+                emission.rateOverTime = maxSmokeEmission * Mathf.Sqrt(strength);
                 if (!smoke.isPlaying) smoke.Play(false);
-                SmokeLevel = Mathf.Min(1f, SmokeLevel + strength * dt / fillSeconds);
+                SmokeLevel = Mathf.Min(1f, SmokeLevel + Mathf.Lerp(.55f, 1f, strength) * dt / fillSeconds);
+                if (ceilingSmoke && SmokeLevel > .25f)
+                {
+                    var upper = ceilingSmoke.emission;
+                    upper.rateOverTime = maxSmokeEmission * .45f * Mathf.Sqrt(strength) *
+                        Mathf.InverseLerp(.25f, .75f, SmokeLevel);
+                    if (!ceilingSmoke.isPlaying) ceilingSmoke.Play(false);
+                }
             }
 
             // The room bounds are authored without a collider interaction, using the viewer's position.

@@ -18,9 +18,32 @@ El primer commit importa el trabajo local acumulado. Las escenas de avance y los
 
 Para revisar la evidencia posterior, usar el historial de Git y los informes de cada cambio. La versión de escritorio simula las entradas de un visor y sus mandos.
 
-## Avance 13 · Interior de la oficina
+## Avance 14 · Incendio breve en la papelera
 
-Abre [Oficina_XR_Interior](Assets/Scenes/Oficina_XR_Interior.unity) en Unity. El mobiliario y la iluminación se pueden editar sin entrar en Play. Para ver la planta desde arriba, oculta temporalmente el grupo «Oficina → 12_Interior → Falso techo» con el icono del ojo en Hierarchy. La escena anterior sigue disponible en [Orientación](Assets/Scenes/Oficina_XR_Orientacion_Avance.unity).
+La única escena de trabajo y compilación es [Oficina_XR_Interior](Assets/Scenes/Oficina_XR_Interior.unity). Las [11 escenas anteriores](Docs/Historial/Escenas/) conservan sus metadatos fuera de Assets. Para reproducir el estado anterior completo, consulta el commit 7b813a7. El historial incluye también la escena de ejemplo de la plantilla.
+
+### Cómo mostrar el efecto
+
+Pulsa Play y luego «Empezar práctica». Mira la papelera de la zona de impresión. El tiempo comienza con el botón de inicio. La práctica sigue abierta al alcanzar el máximo. Una descarga temprana que acierta detiene el crecimiento. El crepitar espacial y la luz acompañan a las llamas. El humo residual tarda hasta cuatro segundos en disiparse después de apagar el foco.
+
+| Primeros 3 s | 5 s | 10 s | Tras extinguir |
+| --- | --- | --- | --- |
+| ![Humo](Docs/Incendio/01_Humo.png) | ![Llama](Docs/Incendio/02_Llama.png) | ![Máximo](Docs/Incendio/03_Pico.png) | ![Controlado](Docs/Incendio/04_Controlado.png) |
+
+[Prueba automatizada de Play Mode](Docs/Avance_14_PruebaIncendio.json). Las capturas proceden de una cámara temporal de prueba. Falta verificar la experiencia manual con el simulador y con un visor físico.
+
+### Cómo editar la oficina
+
+En Hierarchy, expande Oficina y selecciona una pieza. Con el cursor sobre Scene pulsa F para encuadrarla. Edita fuera de Play y guarda la escena. Los grupos y sus hijos son objetos de la escena.
+
+- **05_Mobiliario → Puesto_01 → Silla**. Mueve la silla entera o selecciona Asiento, Respaldo, los brazos o Base con ruedas. También hay puestos 02, 03 y 04.
+- **05_Mobiliario → Puesto_01 → Accesorios**. Taza, Lámpara y Cajonera tienen sus propias piezas. Son elementos de ambientación editables. Aún no se pueden agarrar con los mandos.
+- **07_Incidente_Practica**. Mueve este grupo para trasladar juntos la papelera, el foco, el audio y el cartel. Para cambiar tiempos, selecciona «Foco - Apuntar aqui» y ajusta Smoke Only Seconds y Growth Seconds en Localized Fire. El humo, las llamas y la luz aparecen como hijos.
+- **12_Interior → Impresión**. Fotocopiadora, repisa, tabique y papeles del piso.
+
+## Avance 13 · Interior de la oficina (registro anterior)
+
+Abre [Oficina_XR_Interior](Assets/Scenes/Oficina_XR_Interior.unity) en Unity. El mobiliario y la iluminación se pueden editar sin entrar en Play. Para ver la planta desde arriba, oculta temporalmente el grupo «Oficina → 12_Interior → Falso techo» con el icono del ojo en Hierarchy. La escena anterior está archivada en [Orientación](Docs/Historial/Escenas/Oficina_XR_Orientacion_Avance.unity).
 
 ![Vista de la oficina en Unity](Docs/Interior/Oficina.png)
 
