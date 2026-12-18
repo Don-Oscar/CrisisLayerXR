@@ -18,7 +18,7 @@ El primer commit importa el trabajo local acumulado. Las escenas de avance y los
 
 Para revisar la evidencia posterior, usar el historial de Git y los informes de cada cambio. La versión de escritorio simula las entradas de un visor y sus mandos.
 
-## Estado del desarrollo · Avance 15
+## Estado del desarrollo · Avance 16
 
 | Etapa | Estado | Evidencia |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Para revisar la evidencia posterior, usar el historial de Git y los informes de 
 | 13 · Rediseño de la oficina | Primera versión completada | [Interior](Docs/Avance_13_PruebaInterior.json) |
 | 14 · Incendio y humo | Secuencia breve implementada y comprobada | [Prueba](Docs/Avance_14_PruebaIncendio.json) |
 | 15 · Tazas de cerámica | Agarre, impactos, sonido espacial, pulsos y rotura implementados. Pendiente la prueba manual | [Guía y capturas](Docs/Avance_15_Taza.md) y [prueba](Docs/Avance_15_PruebaTaza.json) |
-| Siguiente · Gabinete y extintor | Rediseño pendiente | Conservar el mecanismo y la descarga actuales |
+| 16 · Estación de respuesta y objetos móviles | Gabinete, extintor por piezas y física en la oficina | [Guía y capturas](Docs/Avance_16_Gabinete.md) y [prueba](Docs/Avance_16_PruebaGabinete.json) |
 
 Después del rediseño quedan la respuesta de voz, el historial de intentos, las pruebas de confort, la medición de rendimiento y el material final para la exposición. La sensación de vibración requiere validación con mandos físicos.
 
@@ -49,7 +49,7 @@ Pulsa Play y luego «Empezar práctica». Mira la papelera de la zona de impresi
 En Hierarchy, expande Oficina y selecciona una pieza. Con el cursor sobre Scene pulsa F para encuadrarla. Edita fuera de Play y guarda la escena. Los grupos y sus hijos son objetos de la escena.
 
 - **05_Mobiliario → Puesto_01 → Silla**. Mueve la silla entera o selecciona Asiento, Respaldo, los brazos o Base con ruedas. También hay puestos 02, 03 y 04.
-- **05_Mobiliario → Puesto_01 → Accesorios**. Taza, Lámpara y Cajonera tienen sus propias piezas. La taza se puede agarrar y romper desde el avance 15. La lámpara y la cajonera siguen siendo decorativas.
+- **05_Mobiliario → Puesto_01 → Accesorios**. Taza, Lámpara y Cajonera tienen sus propias piezas. La taza se puede agarrar y romper desde el avance 15. La lámpara se puede agarrar desde el avance 16. La cajonera se mantiene fija.
 - **07_Incidente_Practica**. Mueve este grupo para trasladar juntos la papelera, el foco, el audio y el cartel. Para cambiar tiempos, selecciona «Foco - Apuntar aqui» y ajusta Smoke Only Seconds y Growth Seconds en Localized Fire. El humo, las llamas y la luz aparecen como hijos.
 - **12_Interior → Impresión**. Fotocopiadora, repisa, tabique y papeles del piso.
 
