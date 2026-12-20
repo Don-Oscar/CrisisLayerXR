@@ -20,6 +20,16 @@ namespace CrisisLayerXR
         [SerializeField] Text resultTitle;
         [SerializeField] Text resultDetails;
 
+        [Header("Derrota por humo")]
+        [SerializeField] GameObject defeat;
+        [SerializeField] Button restartButton;
+        [SerializeField] Button menuButton;
+        [SerializeField] Text defeatSummary;
+        static int autoStartIndex = -1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetRetry() => autoStartIndex = -1;
+
         bool paused, begun, reloading;
         float previousTimeScale;
         bool interactionsWereEnabled, simulatorWasEnabled;
@@ -30,7 +40,17 @@ namespace CrisisLayerXR
             mission.Finished += ShowResult;
             startButton.onClick.AddListener(Begin);
             retryButton.onClick.AddListener(Repeat);
+            if (defeat) defeat.SetActive(false);
+            if (restartButton) restartButton.onClick.AddListener(Restart);
+            if (menuButton) menuButton.onClick.AddListener(Repeat);
             PauseForMenu();
+        }
+
+        void Start()
+        {
+            if (autoStartIndex < 0 || autoStartIndex != gameObject.scene.buildIndex) return;
+            autoStartIndex = -1;
+            Begin();
         }
 
         void OnDestroy()
@@ -38,6 +58,8 @@ namespace CrisisLayerXR
             mission.Finished -= ShowResult;
             startButton.onClick.RemoveListener(Begin);
             retryButton.onClick.RemoveListener(Repeat);
+            if (restartButton) restartButton.onClick.RemoveListener(Restart);
+            if (menuButton) menuButton.onClick.RemoveListener(Repeat);
             if (paused) Time.timeScale = previousTimeScale;
         }
 
@@ -45,6 +67,7 @@ namespace CrisisLayerXR
         {
             if (!paused || Keyboard.current?.enterKey.wasPressedThisFrame != true) return;
             if (!begun) Begin();
+            else if (mission.LostToSmoke) Restart();
             else if (mission.IsFinished) Repeat();
         }
 
@@ -64,7 +87,15 @@ namespace CrisisLayerXR
         void ShowResult(PracticeMission finishedMission)
         {
             mission.IsInteractionAllowed = false;
-            resultTitle.text = finishedMission.ObjectivesComplete
+            if (finishedMission.LostToSmoke && defeat)
+            {
+                defeatSummary.text = finishedMission.ResultChecklist;
+                PauseForMenu();
+                results.SetActive(false);
+                defeat.SetActive(true);
+                return;
+            }
+            resultTitle.text = finishedMission.Evacuated ? "Evacuación preventiva" : finishedMission.ObjectivesComplete
                 ? "Práctica completada"
                 : "Práctica cerrada antes de terminar";
             resultTitle.color = finishedMission.ObjectivesComplete
@@ -90,7 +121,10 @@ namespace CrisisLayerXR
             Cursor.visible = true;
         }
 
-        void Repeat()
+        void Repeat() => Reload(false);
+        void Restart() => Reload(true);
+
+        void Reload(bool startImmediately)
         {
             if (!mission.IsFinished || reloading) return;
             int sceneIndex = gameObject.scene.buildIndex;
@@ -100,7 +134,10 @@ namespace CrisisLayerXR
                 return;
             }
 
+            autoStartIndex = startImmediately ? sceneIndex : -1;
             reloading = true;
+            if (restartButton) restartButton.interactable = false;
+            if (menuButton) menuButton.interactable = false;
             retryButton.interactable = false;
             SceneManager.LoadSceneAsync(sceneIndex);
         }

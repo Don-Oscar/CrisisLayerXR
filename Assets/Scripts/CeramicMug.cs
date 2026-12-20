@@ -15,7 +15,6 @@ namespace CrisisLayerXR
         [SerializeField] Transform fragments;
         [SerializeField] AudioClip tap;
         [SerializeField] AudioClip crack;
-        [SerializeField] MugSignal indicator;
         [SerializeField] CharacterController player;
         [Header("Velocidad normal al contacto (m/s)")]
         [SerializeField, Min(.05f)] float minimumSpeed = .32f;
@@ -61,7 +60,6 @@ namespace CrisisLayerXR
         {
             hand = args.interactorObject.transform.GetComponentInParent<HapticImpulsePlayer>();
             if (hand) hand.SendHapticImpulse(.16f, .035f);
-            indicator.Show("Taza de cerámica  ·  agarrada", .9f);
         }
 
         void OnRelease(SelectExitEventArgs args)
@@ -103,9 +101,6 @@ namespace CrisisLayerXR
                 LastPulse = Mathf.Lerp(.085f, .87f, strength);
                 if (hand) hand.SendHapticImpulse(LastPulse, shatter ? .125f : Mathf.Lerp(.025f, .078f, strength));
             }
-            string state = shatter ? "Taza rota" : "Cerámica";
-            string pulse = LastPulse > 0 ? $"  ·  Pulso {Mathf.RoundToInt(100f * LastPulse)}%" : "";
-            indicator.Show($"{state}  ·  Volumen {Mathf.RoundToInt(100f * LastVolume)}%{pulse}", shatter ? 2.1f : 1.25f);
             if (!shatter) return;
             Broken = splitPending = true;
             push = normal;

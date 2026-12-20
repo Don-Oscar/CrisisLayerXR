@@ -18,7 +18,7 @@ El primer commit importa el trabajo local acumulado. Las escenas de avance y los
 
 Para revisar la evidencia posterior, usar el historial de Git y los informes de cada cambio. La versión de escritorio simula las entradas de un visor y sus mandos.
 
-## Estado del desarrollo · Avance 16
+## Estado del desarrollo · Avance 19.5
 
 | Etapa | Estado | Evidencia |
 | --- | --- | --- |
@@ -27,8 +27,23 @@ Para revisar la evidencia posterior, usar el historial de Git y los informes de 
 | 14 · Incendio y humo | Secuencia breve implementada y comprobada | [Prueba](Docs/Avance_14_PruebaIncendio.json) |
 | 15 · Tazas de cerámica | Agarre, impactos, sonido espacial, pulsos y rotura implementados. Pendiente la prueba manual | [Guía y capturas](Docs/Avance_15_Taza.md) y [prueba](Docs/Avance_15_PruebaTaza.json) |
 | 16 · Estación de respuesta y objetos móviles | Gabinete, extintor por piezas y física en la oficina | [Guía y capturas](Docs/Avance_16_Gabinete.md) y [prueba](Docs/Avance_16_PruebaGabinete.json) |
+| 17 · Propagación | Papelera y documentos, dos focos independientes y limpieza de rótulos | [Guía y capturas](Docs/Avance_17_Propagacion.md) y [prueba](Docs/Avance_17_PruebaPropagacion.json) |
+| 18 · Humo y derrota | Repisa, reserva de oxígeno, evacuación y reintento | [Guía y capturas](Docs/Avance_18_Humo.md) y [prueba](Docs/Avance_18_PruebaHumo.json) |
+| 19.1 · Oficina | Acabados, luz cálida y tabique de impresión editables | [Guía y capturas](Docs/Avance_19_1_Oficina.md) y [prueba](Docs/Avance_19_1_PruebaOficina.json) |
+| 19.2 · Mobiliario | Escritorios de roble y sillas por piezas en cuatro puestos | [Guía y capturas](Docs/Avance_19_2_Muebles.md) y [prueba](Docs/Avance_19_2_PruebaMuebles.json) |
+| 19.3 · Equipos | Monitores, teclados, ratones, lámparas e impresora editables | [Guía y capturas](Docs/Avance_19_3_Equipos.md) y [prueba](Docs/Avance_19_3_PruebaEquipos.json) |
+| 19.4 · Detalles | Plantas, documentos, papelera y útiles | [Guía y capturas](Docs/Avance_19_4_Detalles.md) y [prueba](Docs/Avance_19_4_PruebaDetalles.json) |
+| 19.5 · Distribución | Puestos centrales, accesos al archivo y señalización por piezas | [Guía y capturas](Docs/Avance_19_5_Distribucion.md) y [prueba](Docs/Avance_19_5_PruebaDistribucion.json) |
 
 Después del rediseño quedan la respuesta de voz, el historial de intentos, las pruebas de confort, la medición de rendimiento y el material final para la exposición. La sensación de vibración requiere validación con mandos físicos.
+
+## Avance 18 · Incendio extendido
+
+Si el fuego se extiende hasta la repisa se añade un tercer foco. Cuando la reserva llega al 0 %, el panel de derrota permite reintentar o volver al menú. [Ver guía de incendio y humo](Docs/Avance_18_Humo.md).
+
+## Avance 17 · Dos focos de incendio
+
+Consulta la [guía del avance 17](Docs/Avance_17_Propagacion.md). El material del avance 14 que sigue muestra la primera versión de la papelera.
 
 ## Avance 14 · Incendio breve en la papelera
 
@@ -50,7 +65,7 @@ En Hierarchy, expande Oficina y selecciona una pieza. Con el cursor sobre Scene 
 
 - **05_Mobiliario → Puesto_01 → Silla**. Mueve la silla entera o selecciona Asiento, Respaldo, los brazos o Base con ruedas. También hay puestos 02, 03 y 04.
 - **05_Mobiliario → Puesto_01 → Accesorios**. Taza, Lámpara y Cajonera tienen sus propias piezas. La taza se puede agarrar y romper desde el avance 15. La lámpara se puede agarrar desde el avance 16. La cajonera se mantiene fija.
-- **07_Incidente_Practica**. Mueve este grupo para trasladar juntos la papelera, el foco, el audio y el cartel. Para cambiar tiempos, selecciona «Foco - Apuntar aqui» y ajusta Smoke Only Seconds y Growth Seconds en Localized Fire. El humo, las llamas y la luz aparecen como hijos.
+- **07_Incidente_Practica**. Mueve este grupo para trasladar juntos la papelera, la bandeja, los dos focos y sus efectos. Para cambiar tiempos, selecciona «Foco - Apuntar aqui» y ajusta Smoke Only Seconds y Growth Seconds en Localized Fire. El humo, las llamas y la luz aparecen como hijos.
 - **12_Interior → Impresión**. Fotocopiadora, repisa, tabique y papeles del piso.
 
 ## Avance 13 · Interior de la oficina (registro anterior)

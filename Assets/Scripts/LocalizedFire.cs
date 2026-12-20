@@ -1,48 +1,62 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CrisisLayerXR
 {
-    // The demonstration has one contained source. No propagation or reignition.
     public sealed class LocalizedFire : MonoBehaviour
     {
         [SerializeField] ParticleSystem flames;
         [SerializeField] Light glow;
-        [SerializeField] Text statusLabel;
 
-        [Header("Secuencia de la papelera")]
+        [Header("Evolución del foco")]
         [SerializeField] PracticeMission mission;
         [SerializeField, Min(0f)] float smokeOnlySeconds = 3f;
         [SerializeField, Min(.1f)] float growthSeconds = 7f;
         [SerializeField, Range(.05f, 1f)] float initialStrength = .25f;
 
+        [Header("Propagación")]
+        [SerializeField] LocalizedFire source;
+        [SerializeField, Min(1f)] float spreadAfterSeconds = 14f;
+        [SerializeField] ParticleSystem embers;
+        [SerializeField] GameObject scorch;
+        [SerializeField] SphereCollider target;
+
+        [Tooltip("Si se asigna, este foco es opcional. Solo recibe calor mientras arda al menos una de las dos fuentes.")]
+        [SerializeField] LocalizedFire otherHeatSource;
+        [SerializeField] ParticleSystem[] edgeFlames = System.Array.Empty<ParticleSystem>();
+        [SerializeField, Range(0f, 1f)] float edgeThreshold = .58f;
+        float heatSeconds;
+
+        public bool HasStarted { get; private set; }
+        public bool Spreading => source && !HasStarted && transferred;
+        bool transferred;
         float fullEmission, fullSize, fullLight, fullSpeed, elapsed;
         bool cooling;
-        int lastPercent = -1;
         public float Strength { get; private set; }
         public float FlameLevel { get; private set; }
-        public bool IsExtinguished => Strength <= 0f;
+        public bool IsExtinguished => HasStarted && Strength <= 0f;
         public ParticleSystem Flames => flames;
         public Light Glow => glow;
-        public Text StatusLabel => statusLabel;
 
         void Awake()
         {
-            if (!flames || !glow || !statusLabel)
+            if (!flames || !glow)
             {
-                Debug.LogError("Foco: faltan referencias de partículas, luz o estado.", this);
+                Debug.LogError("Foco: faltan referencias de partículas o luz.", this);
                 enabled = false;
                 return;
             }
-            // Old scenes without a mission binding retain their instant full flame.
-            Strength = mission ? initialStrength : 1f;
+            HasStarted = !source;
+            Strength = !HasStarted ? 0f : mission ? initialStrength : 1f;
+            if (target) target.enabled = HasStarted;
+            if (scorch) scorch.SetActive(false);
+            if (embers) embers.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             fullEmission = flames.emission.rateOverTimeMultiplier;
             fullSize = flames.main.startSizeMultiplier;
             fullSpeed = flames.main.startSpeedMultiplier;
             fullLight = glow.intensity;
             if (mission) mission.Finished += Finish;
             StopFlames();
-            RefreshVisuals();
+            if (HasStarted) RefreshVisuals();
         }
 
         void OnDestroy()
@@ -50,12 +64,18 @@ namespace CrisisLayerXR
             if (mission) mission.Finished -= Finish;
         }
 
-        void Finish(PracticeMission _) => StopFlames();
+        void Finish(PracticeMission _)
+        {
+            StopFlames();
+            if (embers) embers.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
 
         void StopFlames()
         {
             FlameLevel = 0f;
             glow.enabled = false;
+            foreach (var edge in edgeFlames)
+                if (edge) edge.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             flames.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
@@ -63,6 +83,34 @@ namespace CrisisLayerXR
         {
             if (!mission || !mission.IsInteractionAllowed || mission.IsFinished ||
                 IsExtinguished || Time.deltaTime <= 0f) return;
+
+            if (!HasStarted)
+            {
+                if (otherHeatSource)
+                {
+                    if (!source.HasStarted) return;
+                    float heat = Mathf.Max(source.FlameLevel, otherHeatSource.FlameLevel);
+                    if (heat <= 0f) return;
+                    heatSeconds += heat * Time.deltaTime;
+                    if (heatSeconds < spreadAfterSeconds) return;
+                    if (embers) embers.Play();
+                }
+                else
+                {
+                    if (!transferred)
+                    {
+                        if (source.elapsed < spreadAfterSeconds && !source.cooling) return;
+                        transferred = true;
+                        if (embers) embers.Play();
+                    }
+                    elapsed += Time.deltaTime;
+                    if (embers && elapsed < embers.main.startLifetime.constant) return;
+                    elapsed = 0f;
+                }
+                HasStarted = true;
+                if (target) target.enabled = true;
+                Strength = initialStrength;
+            }
 
             elapsed += Time.deltaTime;
             if (!cooling)
@@ -75,11 +123,12 @@ namespace CrisisLayerXR
 
         public void ApplySuppression(float amount)
         {
-            if (!isActiveAndEnabled || IsExtinguished || !(amount > 0f) || float.IsInfinity(amount)) return;
+            if (!isActiveAndEnabled || !HasStarted || IsExtinguished || !(amount > 0f) || float.IsInfinity(amount)) return;
             if (mission && (!mission.IsInteractionAllowed || mission.IsFinished)) return;
             // A hit stops growth. A miss consumes agent but never reaches this method.
             cooling = true;
             Strength = Mathf.Max(0, Strength - amount);
+            if (IsExtinguished && target) target.enabled = false;
             RefreshVisuals();
         }
 
@@ -89,6 +138,14 @@ namespace CrisisLayerXR
             FlameLevel = Strength * ignition;
             if (FlameLevel > 0f)
             {
+                foreach (var edge in edgeFlames)
+                {
+                    if (!edge) continue;
+                    if (FlameLevel >= edgeThreshold && !edge.isPlaying) edge.Play(false);
+                    if (FlameLevel < edgeThreshold && edge.isEmitting)
+                        edge.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+                }
+                if (scorch && !scorch.activeSelf) scorch.SetActive(true);
                 var emission = flames.emission;
                 emission.rateOverTimeMultiplier = fullEmission * Mathf.Sqrt(FlameLevel);
                 var main = flames.main;
@@ -100,14 +157,6 @@ namespace CrisisLayerXR
                 glow.intensity = fullLight * FlameLevel * flicker;
             }
             else if (IsExtinguished) StopFlames();
-
-            int percent = IsExtinguished ? 0 : FlameLevel > 0f ? Mathf.CeilToInt(FlameLevel * 100f) : -2;
-            if (percent == lastPercent) return;
-            lastPercent = percent;
-            statusLabel.text = IsExtinguished ? "FOCO CONTROLADO\nDetén la descarga"
-                : percent < 0 ? "HUMO EN LA PAPELERA"
-                : "PAPEL · LLAMA " + percent + "%\nApunta y descarga a menos de 3 m";
-            statusLabel.color = IsExtinguished ? new Color(.25f, 1, .75f) : new Color(1, .8f, .4f);
         }
     }
 }

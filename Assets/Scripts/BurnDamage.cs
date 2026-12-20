@@ -1,0 +1,90 @@
+using UnityEngine;
+
+namespace CrisisLayerXR
+{
+    // Cosmetic damage only. Extinguishing the source cools the edges but preserves the scorch.
+    public sealed class BurnDamage : MonoBehaviour
+    {
+        [SerializeField] LocalizedFire source;
+        [SerializeField, Min(.1f)] float burnSeconds = 13f;
+        [SerializeField, Min(.1f)] float coolSeconds = 1.6f;
+        [SerializeField] Renderer[] marks;
+        [SerializeField] Renderer[] contents;
+        [SerializeField] Transform[] curledPages;
+        [SerializeField] ParticleSystem ash;
+        [SerializeField] Color burntTint = new Color(.095f, .056f, .038f);
+        [SerializeField, Min(.1f)] float reach = 1.15f;
+
+        public float Damage { get; private set; }
+        public float Heat { get; private set; }
+
+        static readonly int Amount = Shader.PropertyToID("_Damage");
+        static readonly int Temperature = Shader.PropertyToID("_Heat");
+        static readonly int Tint = Shader.PropertyToID("_BaseColor");
+        MaterialPropertyBlock block;
+        Quaternion[] startRotation;
+        Color[] original;
+        float[] stains;
+        bool started;
+
+        void Awake()
+        {
+            block = new MaterialPropertyBlock();
+            original = new Color[contents.Length];
+            stains = new float[contents.Length];
+            startRotation = new Quaternion[curledPages.Length];
+            for (int i = 0; i < contents.Length; i++)
+                if (contents[i]) original[i] = contents[i].sharedMaterial.GetColor(Tint);
+            for (int i = 0; i < curledPages.Length; i++)
+                if (curledPages[i]) startRotation[i] = curledPages[i].localRotation;
+            foreach (var r in marks) if (r) r.enabled = false;
+            if (ash) ash.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        void LateUpdate()
+        {
+            float flame = source.FlameLevel;
+            if (Time.deltaTime <= 0f)
+            {
+                if (ash && ash.isPlaying) ash.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                return;
+            }
+            if (flame <= 0 && Heat <= 0) return;
+            if (!started)
+            {
+                started = true;
+                foreach (var r in marks) if (r) r.enabled = true;
+                if (ash) ash.Play(false);
+            }
+            if (flame <= 0 && ash && ash.isEmitting) ash.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            Damage = Mathf.Clamp01(Damage + Time.deltaTime * flame / burnSeconds);
+            Heat = Mathf.MoveTowards(Heat, flame, Time.deltaTime / coolSeconds);
+            for (int i = 0; i < curledPages.Length; i++)
+            {
+                if (curledPages[i])
+                    curledPages[i].localRotation = startRotation[i] * Quaternion.Euler(-Damage * (8f + i * 4f), 0, 0);
+            }
+            foreach (var r in marks)
+            {
+                if (!r) continue;
+                r.GetPropertyBlock(block);
+                block.SetFloat(Amount, Damage);
+                block.SetFloat(Temperature, Heat);
+                r.SetPropertyBlock(block);
+            }
+            // Movable props that leave the affected area keep their existing burn level.
+            for (int i = 0; i < contents.Length; i++)
+            {
+                var r = contents[i];
+                if (!r || flame <= 0f) continue;
+                float distance = Vector3.Distance(r.bounds.center, source.Flames.transform.position);
+                float local = 1f - Mathf.SmoothStep(0f, 1f, distance / reach);
+                if (local <= 0f || stains[i] >= 1f) continue;
+                stains[i] = Mathf.Min(1f, stains[i] + Time.deltaTime * flame * local / burnSeconds);
+                r.GetPropertyBlock(block);
+                block.SetColor(Tint, Color.Lerp(original[i], burntTint, Mathf.Sqrt(stains[i])));
+                r.SetPropertyBlock(block);
+            }
+        }
+    }
+}

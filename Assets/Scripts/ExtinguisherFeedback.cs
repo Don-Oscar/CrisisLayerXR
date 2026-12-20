@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -13,7 +12,6 @@ namespace CrisisLayerXR
         [SerializeField] AudioSource dischargeAudio;
         [SerializeField] AudioClip defaultImpact;
         [SerializeField] ParticleSystem impactParticles;
-        [SerializeField] Text impactLabel;
         [SerializeField, Min(0f)] float minImpactSpeed = .35f;
         [SerializeField, Min(.01f)] float fullImpactSpeed = 3f;
         [SerializeField, Min(0f)] float impactCooldown = .14f;
@@ -23,7 +21,6 @@ namespace CrisisLayerXR
         HapticImpulsePlayer haptics;
         float nextImpact;
         float nextDischargePulse;
-        float labelUntil;
 
         public int ImpactCount { get; private set; }
         public string LastSurface { get; private set; }
@@ -68,8 +65,6 @@ namespace CrisisLayerXR
 
         void LateUpdate()
         {
-            if (impactLabel != null && impactLabel.enabled && Time.time >= labelUntil)
-                impactLabel.enabled = false;
 
             if (dischargeAudio == null) return;
             if (!discharge.IsDischarging)
@@ -116,12 +111,6 @@ namespace CrisisLayerXR
                 nextDischargePulse = Time.time + Mathf.Max(.20f, LastImpactDuration);
             }
 
-            if (impactLabel != null)
-            {
-                impactLabel.text = LastSurface + "  ·  " + Mathf.RoundToInt(strength * 100) + "% de impacto";
-                impactLabel.enabled = true;
-                labelUntil = Time.time + 1.8f;
-            }
 
             if (impactParticles == null) return;
             var emit = new ParticleSystem.EmitParams
