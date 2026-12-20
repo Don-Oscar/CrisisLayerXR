@@ -67,28 +67,31 @@ Shader "CrisisLayer/Combustion"
                 float2 p=uv*2-1;
                 float d=length(p);
                 float n=grain-.5;
-                float level=_Damage*.9+.12;
+                float level=_Damage*.94+.085;
                 float alpha;
                 half3 col=half3(.013,.007,.005)*(.35+grain*1.65);
                 if (_Style>1.5)
                 {
-                    alpha=(1-smoothstep(.03,level+.14,d+.54*n))*_Damage*.87;
+                    alpha=(1-smoothstep(.03,level+.14,d+.87*n))*_Damage*.98;
                     alpha*=1-smoothstep(.82,1,d);
                 }
                 else
                 {
-                    float edge=d+n*.56-level;
+                    float edge=d+n*.91-level;
                     if (_Style>.5)
                     {
                         edge=1-uv.y+abs(p.x)*.21+n*.58-level;
                         float rule=step(.86,frac(uv.y*14))*step(abs(p.x),.80);
                         col=lerp(col,_Tint.rgb*(.72+grain*.24)*(1-rule*.61),smoothstep(-.05,.13,edge));
-                        alpha=smoothstep(-.85,-.72,edge);
+                        float erosion=smoothstep(-.81,-.75,edge+.105*noise(uv*38));
+                        alpha=erosion*smoothstep(0,.035,_Damage);
+                        col+=half3(1.6,.27,.018)*_Heat*(1-smoothstep(.0,.07,abs(edge+.75)))*erosion;
+                        col+=half3(.047,.035,.024)*smoothstep(.48,.75,grain)*(1-smoothstep(-.05,.12,edge));
                     }
                     else alpha=(1-smoothstep(-.03,.12,edge))*(1-smoothstep(.86,1,d));
                     float rim=1-smoothstep(.004,.048,abs(edge+.034));
                     float shimmer=.7+.3*sin(uv.x*12+_Time.y*5);
-                    col+=half3(2.75,.39,.018)*(_Heat*rim*shimmer*grain);
+                    col+=half3(3.45,.61,.018)*(_Heat*rim*shimmer*grain);
                 }
                 return half4(MixFog(col,i.fog),alpha);
             }

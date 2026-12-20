@@ -21,10 +21,15 @@ namespace CrisisLayerXR
         static readonly int Amount = Shader.PropertyToID("_Damage");
         static readonly int Temperature = Shader.PropertyToID("_Heat");
         static readonly int Tint = Shader.PropertyToID("_BaseColor");
+        [Header("Brasas en las superficies")]
+        [SerializeField] Color emberColor = new Color(1f,.42f,.035f);
+        [SerializeField, Range(0f,4f)] float emissionStrength = 1.6f;
+        static readonly int Emission = Shader.PropertyToID("_EmissionColor");
         MaterialPropertyBlock block;
         Quaternion[] startRotation;
         Color[] original;
         float[] stains;
+        bool[] hasEmbers;
         bool started;
 
         void Awake()
@@ -32,9 +37,19 @@ namespace CrisisLayerXR
             block = new MaterialPropertyBlock();
             original = new Color[contents.Length];
             stains = new float[contents.Length];
+            hasEmbers = new bool[contents.Length];
             startRotation = new Quaternion[curledPages.Length];
             for (int i = 0; i < contents.Length; i++)
-                if (contents[i]) original[i] = contents[i].sharedMaterial.GetColor(Tint);
+            {
+                if (!contents[i]) continue;
+                var mat = contents[i].sharedMaterial;
+                original[i] = mat.GetColor(Tint);
+                hasEmbers[i] = mat.IsKeywordEnabled("_EMISSION");
+                if (!hasEmbers[i]) continue;
+                contents[i].GetPropertyBlock(block);
+                block.SetColor(Emission, Color.black);
+                contents[i].SetPropertyBlock(block);
+            }
             for (int i = 0; i < curledPages.Length; i++)
                 if (curledPages[i]) startRotation[i] = curledPages[i].localRotation;
             foreach (var r in marks) if (r) r.enabled = false;
@@ -76,13 +91,20 @@ namespace CrisisLayerXR
             for (int i = 0; i < contents.Length; i++)
             {
                 var r = contents[i];
-                if (!r || flame <= 0f) continue;
+                if (!r) continue;
                 float distance = Vector3.Distance(r.bounds.center, source.Flames.transform.position);
                 float local = 1f - Mathf.SmoothStep(0f, 1f, distance / reach);
-                if (local <= 0f || stains[i] >= 1f) continue;
-                stains[i] = Mathf.Min(1f, stains[i] + Time.deltaTime * flame * local / burnSeconds);
+                if (local <= 0f && stains[i] == 0f) continue;
+                if (flame > 0f && stains[i] < 1f)
+                    stains[i] = Mathf.Min(1f, stains[i] + Time.deltaTime * flame * local / burnSeconds);
                 r.GetPropertyBlock(block);
                 block.SetColor(Tint, Color.Lerp(original[i], burntTint, Mathf.Sqrt(stains[i])));
+                if (hasEmbers[i])
+                {
+                    float pulse = .84f + .16f * Mathf.Sin(Time.time * 7f + i * 2.26f);
+                    float glow = Heat * local * Mathf.Clamp01(stains[i] * 6f) * pulse * emissionStrength;
+                    block.SetColor(Emission, emberColor.linear * glow);
+                }
                 r.SetPropertyBlock(block);
             }
         }

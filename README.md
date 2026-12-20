@@ -18,7 +18,7 @@ El primer commit importa el trabajo local acumulado. Las escenas de avance y los
 
 Para revisar la evidencia posterior, usar el historial de Git y los informes de cada cambio. La versión de escritorio simula las entradas de un visor y sus mandos.
 
-## Estado del desarrollo · Avance 19.5
+## Estado del desarrollo · Avance 19.6
 
 | Etapa | Estado | Evidencia |
 | --- | --- | --- |
@@ -34,6 +34,7 @@ Para revisar la evidencia posterior, usar el historial de Git y los informes de 
 | 19.3 · Equipos | Monitores, teclados, ratones, lámparas e impresora editables | [Guía y capturas](Docs/Avance_19_3_Equipos.md) y [prueba](Docs/Avance_19_3_PruebaEquipos.json) |
 | 19.4 · Detalles | Plantas, documentos, papelera y útiles | [Guía y capturas](Docs/Avance_19_4_Detalles.md) y [prueba](Docs/Avance_19_4_PruebaDetalles.json) |
 | 19.5 · Distribución | Puestos centrales, accesos al archivo y señalización por piezas | [Guía y capturas](Docs/Avance_19_5_Distribucion.md) y [prueba](Docs/Avance_19_5_PruebaDistribucion.json) |
+| 19.6 · Incendio | Llamas editables, humo, brasas, hollín y enfriamiento | [Guía y capturas](Docs/Avance_19_6_Incendio.md) y [prueba](Docs/Avance_19_6_PruebaIncendio.json) |
 
 Después del rediseño quedan la respuesta de voz, el historial de intentos, las pruebas de confort, la medición de rendimiento y el material final para la exposición. La sensación de vibración requiere validación con mandos físicos.
 
