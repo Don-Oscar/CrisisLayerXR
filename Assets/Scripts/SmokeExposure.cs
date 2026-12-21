@@ -21,6 +21,7 @@ namespace CrisisLayerXR
         [SerializeField] Image bar;
 
         public float Remaining { get; private set; } = 100f;
+        public bool IsLow => Remaining <= amberAt;
         int last = -1;
 
         void Awake() => Display();

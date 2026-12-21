@@ -72,38 +72,55 @@ namespace CrisisLayerXR
                 if (ash) ash.Play(false);
             }
             if (flame <= 0 && ash && ash.isEmitting) ash.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            float previousDamage = Damage;
+            float previousHeat = Heat;
             Damage = Mathf.Clamp01(Damage + Time.deltaTime * flame / burnSeconds);
             Heat = Mathf.MoveTowards(Heat, flame, Time.deltaTime / coolSeconds);
-            for (int i = 0; i < curledPages.Length; i++)
+            if (Damage != previousDamage)
             {
-                if (curledPages[i])
-                    curledPages[i].localRotation = startRotation[i] * Quaternion.Euler(-Damage * (8f + i * 4f), 0, 0);
+                for (int i = 0; i < curledPages.Length; i++)
+                {
+                    if (curledPages[i])
+                        curledPages[i].localRotation = startRotation[i] * Quaternion.Euler(-Damage * (8f + i * 4f), 0, 0);
+                }
             }
-            foreach (var r in marks)
+            if (Damage != previousDamage || Heat != previousHeat)
             {
-                if (!r) continue;
-                r.GetPropertyBlock(block);
-                block.SetFloat(Amount, Damage);
-                block.SetFloat(Temperature, Heat);
-                r.SetPropertyBlock(block);
+                foreach (var r in marks)
+                {
+                    if (!r) continue;
+                    r.GetPropertyBlock(block);
+                    block.SetFloat(Amount, Damage);
+                    block.SetFloat(Temperature, Heat);
+                    r.SetPropertyBlock(block);
+                }
             }
+
+            Vector3 origin = source.Flames.transform.position;
+            Color linearEmber = emberColor.linear;
             // Movable props that leave the affected area keep their existing burn level.
             for (int i = 0; i < contents.Length; i++)
             {
                 var r = contents[i];
                 if (!r) continue;
-                float distance = Vector3.Distance(r.bounds.center, source.Flames.transform.position);
+                // Una superficie ya carbonizada sin emisión conserva el tinte final.
+                // Las brasas sí dependen de la posición y del pulso, incluso con daño máximo.
+                if (!hasEmbers[i] && stains[i] >= 1f) continue;
+                float distance = Vector3.Distance(r.bounds.center, origin);
                 float local = 1f - Mathf.SmoothStep(0f, 1f, distance / reach);
                 if (local <= 0f && stains[i] == 0f) continue;
+                float previousStain = stains[i];
                 if (flame > 0f && stains[i] < 1f)
                     stains[i] = Mathf.Min(1f, stains[i] + Time.deltaTime * flame * local / burnSeconds);
+                if (!hasEmbers[i] && previousStain == stains[i]) continue;
                 r.GetPropertyBlock(block);
-                block.SetColor(Tint, Color.Lerp(original[i], burntTint, Mathf.Sqrt(stains[i])));
+                if (previousStain != stains[i])
+                    block.SetColor(Tint, Color.Lerp(original[i], burntTint, Mathf.Sqrt(stains[i])));
                 if (hasEmbers[i])
                 {
                     float pulse = .84f + .16f * Mathf.Sin(Time.time * 7f + i * 2.26f);
                     float glow = Heat * local * Mathf.Clamp01(stains[i] * 6f) * pulse * emissionStrength;
-                    block.SetColor(Emission, emberColor.linear * glow);
+                    block.SetColor(Emission, linearEmber * glow);
                 }
                 r.SetPropertyBlock(block);
             }

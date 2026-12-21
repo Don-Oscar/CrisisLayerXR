@@ -114,14 +114,33 @@ namespace CrisisLayerXR
             if (spray != null) spray.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
+        float displayedSeconds = -1f;
+        float displayedCapacity = -1f;
+        int displayedPercent = -1;
+        string displayedTime;
+
         void RefreshDisplay()
         {
+            if (RemainingSeconds == displayedSeconds && capacitySeconds == displayedCapacity) return;
+            displayedSeconds = RemainingSeconds;
+            displayedCapacity = capacitySeconds;
             float ratio = Mathf.Clamp01(RemainingSeconds / Mathf.Max(.1f, capacitySeconds));
             if (chargeBar != null) chargeBar.fillAmount = ratio;
-            if (chargeLabel != null)
-                chargeLabel.text = RemainingSeconds > 0
-                    ? "EXTINTOR  " + Mathf.CeilToInt(ratio * 100) + "%   ·   " + RemainingSeconds.ToString("0.0") + " s"
-                    : "EXTINTOR VACIO";
+            if (chargeLabel == null) return;
+            if (RemainingSeconds <= 0f)
+            {
+                chargeLabel.text = "EXTINTOR VACIO";
+                displayedPercent = -1;
+                return;
+            }
+
+            // La barra sigue la carga exacta. Solo reconstruimos el texto si cambia lo visible.
+            int percent = Mathf.CeilToInt(ratio * 100);
+            string time = RemainingSeconds.ToString("0.0");
+            if (percent == displayedPercent && time == displayedTime) return;
+            displayedPercent = percent;
+            displayedTime = time;
+            chargeLabel.text = "EXTINTOR  " + percent + "%   ·   " + time + " s";
         }
     }
 }

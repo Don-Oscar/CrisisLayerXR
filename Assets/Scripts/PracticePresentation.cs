@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 namespace CrisisLayerXR
@@ -25,6 +26,23 @@ namespace CrisisLayerXR
         [SerializeField] Button restartButton;
         [SerializeField] Button menuButton;
         [SerializeField] Text defeatSummary;
+
+        [Header("Ayuda del simulador")]
+        [SerializeField] Text simulatorHint;
+        [SerializeField] ExtinguisherDischarge extinguisher;
+        [SerializeField] string selectController = "Pulsa Y y luego usa WASD para caminar";
+        [SerializeField] string rightRotate = "Derecho · R para mover · G para agarrar";
+        [SerializeField] string rightMove = "Derecho · R para girar · G para agarrar";
+        [SerializeField] string leftRotate = "Izquierdo · R para mover · G para agarrar";
+        [SerializeField] string leftMove = "Izquierdo · R para girar · G para agarrar";
+        [SerializeField] string bothHands = "Ambos mandos · WASD para caminar";
+        [SerializeField] string holding = "G + clic izquierdo · Alcance {0} m";
+        [SerializeField] string missed = "Revisa la puntería y la distancia";
+        [SerializeField] string hitting = "La descarga alcanza el fuego";
+        [SerializeField] string controlled = "Foco apagado · Suelta el clic";
+        [SerializeField] string empty = "Sin carga · Busca la salida A o B";
+        XRGrabInteractable grab;
+        string dischargeHint;
         static int autoStartIndex = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -36,6 +54,11 @@ namespace CrisisLayerXR
 
         void Awake()
         {
+            if (extinguisher)
+            {
+                grab = extinguisher.GetComponent<XRGrabInteractable>();
+                dischargeHint = holding.Replace("{0}", extinguisher.SuppressionRange.ToString("0.#"));
+            }
             mission.IsInteractionAllowed = false;
             mission.Finished += ShowResult;
             startButton.onClick.AddListener(Begin);
@@ -69,6 +92,37 @@ namespace CrisisLayerXR
             if (!begun) Begin();
             else if (mission.LostToSmoke) Restart();
             else if (mission.IsFinished) Repeat();
+        }
+
+        void LateUpdate()
+        {
+            if (paused || !simulatorHint || !simulator || !simulator.isActiveAndEnabled) return;
+            string message = GetSimulatorHint();
+            if (simulatorHint.text != message) simulatorHint.text = message;
+        }
+
+        string GetSimulatorHint()
+        {
+            if (grab && grab.isSelected && extinguisher)
+            {
+                if (extinguisher.RemainingSeconds <= 0f) return empty;
+                if (extinguisher.IsDischarging)
+                {
+                    var target = extinguisher.CurrentTarget;
+                    if (target && target.IsExtinguished) return controlled;
+                    return target && target.HasStarted ? hitting : missed;
+                }
+                return dischargeHint;
+            }
+
+            // WASD mueve al jugador mediante el eje del mando seleccionado.
+            bool right = simulator.manipulatingRightController;
+            bool left = simulator.manipulatingLeftController;
+            if (left && right) return bothHands;
+            if (!left && !right) return selectController;
+            bool rotating = simulator.mouseTransformationMode == XRDeviceSimulator.TransformationMode.Rotate;
+            if (right) return rotating ? rightRotate : rightMove;
+            return rotating ? leftRotate : leftMove;
         }
 
         void Begin()

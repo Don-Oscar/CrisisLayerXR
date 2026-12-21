@@ -135,6 +135,7 @@ namespace CrisisLayerXR
         void RefreshVisuals()
         {
             float ignition = mission ? Mathf.Clamp01((elapsed - smokeOnlySeconds) / .6f) : 1f;
+            float previous = FlameLevel;
             FlameLevel = Strength * ignition;
             if (FlameLevel > 0f)
             {
@@ -146,11 +147,16 @@ namespace CrisisLayerXR
                         edge.Stop(false, ParticleSystemStopBehavior.StopEmitting);
                 }
                 if (scorch && !scorch.activeSelf) scorch.SetActive(true);
-                var emission = flames.emission;
-                emission.rateOverTimeMultiplier = fullEmission * Mathf.Sqrt(FlameLevel);
-                var main = flames.main;
-                main.startSizeMultiplier = fullSize * Mathf.Lerp(.32f, 1f, FlameLevel);
-                main.startSpeedMultiplier = fullSpeed * Mathf.Lerp(.46f, 1f, FlameLevel);
+                // El sistema de partículas conserva su configuración entre fotogramas.
+                // La luz continúa parpadeando aunque la intensidad del foco se estabilice.
+                if (FlameLevel != previous)
+                {
+                    var emission = flames.emission;
+                    emission.rateOverTimeMultiplier = fullEmission * Mathf.Sqrt(FlameLevel);
+                    var main = flames.main;
+                    main.startSizeMultiplier = fullSize * Mathf.Lerp(.32f, 1f, FlameLevel);
+                    main.startSpeedMultiplier = fullSpeed * Mathf.Lerp(.46f, 1f, FlameLevel);
+                }
                 if (!flames.isPlaying) flames.Play(false);
                 glow.enabled = true;
                 float flicker = .88f + .24f * Mathf.PerlinNoise(elapsed * 7f, .34f);
